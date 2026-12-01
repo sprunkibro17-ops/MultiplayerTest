@@ -116,10 +116,39 @@ document.addEventListener("keyup", (e) => {
 });
 
 function update() {
-    if (keys["w"] || keys["arrowup"]) me.y -= me.speed;
-    if (keys["s"] || keys["arrowdown"]) me.y += me.speed;
-    if (keys["a"] || keys["arrowleft"]) me.x -= me.speed;
-    if (keys["d"] || keys["arrowright"]) me.x += me.speed;
+function update() {
+    let moveX = 0;
+    let moveY = 0;
+
+    if (keys["w"] || keys["arrowup"]) moveY -= 1;
+    if (keys["s"] || keys["arrowdown"]) moveY += 1;
+    if (keys["a"] || keys["arrowleft"]) moveX -= 1;
+    if (keys["d"] || keys["arrowright"]) moveX += 1;
+
+    moveX += joyX;
+    moveY += joyY;
+
+    const length = Math.sqrt(moveX * moveX + moveY * moveY);
+
+    if (length > 1) {
+        moveX /= length;
+        moveY /= length;
+    }
+
+    me.x += moveX * me.speed;
+    me.y += moveY * me.speed;
+
+    me.x = Math.max(0, Math.min(680, me.x));
+    me.y = Math.max(0, Math.min(380, me.y));
+
+    if (myId) {
+        players[myId] = me;
+        socket.emit("move", {
+            x: me.x,
+            y: me.y
+        });
+    }
+}
 
     me.x = Math.max(0, Math.min(680, me.x));
     me.y = Math.max(0, Math.min(380, me.y));
