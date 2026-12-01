@@ -1,0 +1,47 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #151515;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 15px;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #888;
+}
+
+#info {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px;
+    background: #252525;
+}
+
+main {
+    padding: 15px;
+}
+
+canvas {
+    width: 100%;
+    max-width: 700px;
+    background: #303030;
+    border: 2px solid #555;
+    border-radius: 8px;
+}
+
+#controls {
+    color: #999;
+    font-size: 13px;
+}
