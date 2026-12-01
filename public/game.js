@@ -20,6 +20,53 @@ const me = {
 };
 
 const keys = {};
+const joystick = document.getElementById("joystick");
+const stick = document.getElementById("stick");
+
+let joyX = 0;
+let joyY = 0;
+
+let joyActive = false;
+
+joystick.addEventListener("pointerdown", (e) => {
+    joyActive = true;
+    joystick.setPointerCapture(e.pointerId);
+    moveStick(e);
+});
+
+joystick.addEventListener("pointermove", (e) => {
+    if (joyActive) moveStick(e);
+});
+
+joystick.addEventListener("pointerup", resetStick);
+joystick.addEventListener("pointercancel", resetStick);
+
+function moveStick(e) {
+    const rect = joystick.getBoundingClientRect();
+
+    let dx = e.clientX - (rect.left + rect.width / 2);
+    let dy = e.clientY - (rect.top + rect.height / 2);
+
+    const max = 40;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    if (distance > max) {
+        dx = dx / distance * max;
+        dy = dy / distance * max;
+    }
+
+    stick.style.transform = `translate(${dx}px, ${dy}px)`;
+
+    joyX = dx / max;
+    joyY = dy / max;
+}
+
+function resetStick() {
+    joyActive = false;
+    joyX = 0;
+    joyY = 0;
+    stick.style.transform = "translate(0px, 0px)";
+}
 
 socket.on("connect", () => {
     myId = socket.id;
