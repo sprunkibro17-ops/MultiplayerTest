@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Test v0.0.1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Multiplayer Test</h1>
+        <p>Version 0.0.1</p>
+    </header>
+
+    <div id="info">
+        <span id="status">Connecting...</span>
+        <span id="online">Players: 0</span>
+    </div>
+
+    <main>
+        <canvas id="game"></canvas>
+    </main>
+
+    <p id="controls">Use WASD or arrow keys to move</p>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>
