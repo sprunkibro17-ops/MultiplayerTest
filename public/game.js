@@ -116,7 +116,7 @@ document.addEventListener("keyup", (e) => {
 });
 
 function update() {
-function update() {
+console.log("Joystick:", joyX, joyY);
     let moveX = 0;
     let moveY = 0;
 
