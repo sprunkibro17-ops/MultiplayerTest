@@ -1,0 +1,14 @@
+
+{
+  "name": "multiplayer-test",
+  "version": "0.0.1",
+  "description": "My first multiplayer game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
