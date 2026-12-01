@@ -45,3 +45,35 @@ canvas {
     color: #999;
     font-size: 13px;
 }
+
+#joystick {
+    width: 130px;
+    height: 130px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 3px solid #777;
+    border-radius: 50%;
+
+    position: fixed;
+    left: 25px;
+    bottom: 25px;
+
+    touch-action: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#stick {
+    width: 55px;
+    height: 55px;
+    background: #00ff88;
+    border-radius: 50%;
+    border: 2px solid white;
+    position: absolute;
+}
+
+@media (min-width: 800px) {
+    #joystick {
+        display: none;
+    }
+}
